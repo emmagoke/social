@@ -1,15 +1,21 @@
 package main
 
-import "log"
+import (
+	"log"
+
+	"github.com/emmagoke/social/internal/env"
+)
 
 func main() {
 	config := config{
-		addr: ":8080",
+		addr: env.GetString("ADDR", ":8080"),
 	}
 
 	app := &application{
 		config: config,
 	}
 
-	log.Fatal(app.run())
+	mux := app.mount()
+
+	log.Fatal(app.run(mux))
 }
