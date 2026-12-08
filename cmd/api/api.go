@@ -13,6 +13,12 @@ type config struct {
 	addr string
 }
 
+func (app *application) mount() *http.ServeMux {
+	mux := http.NewServeMux()
+
+	return mux
+}
+
 func (app *application) run() error {
 	mux := http.NewServeMux()
 
